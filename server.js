@@ -8,6 +8,11 @@ let todos = [
 ];
 let nextId = 3;
 
+// HOME route (new)
+app.get("/", (req, res) => {
+  res.send("Todo API is running. Go to /todos to see the todos.");
+});
+
 // READ all
 app.get("/todos", (req, res) => res.json(todos));
 
@@ -15,6 +20,8 @@ app.get("/todos", (req, res) => res.json(todos));
 app.get("/todos/active", (req, res) => {
   res.json(todos.filter((t) => !t.completed));
 });
+
+
 
 // READ one
 app.get("/todos/:id", (req, res) => {
